@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnSphere - Knowledge for Everyone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #374151;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #2563eb;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Subjects Section */
+        .subjects {
+            padding: 100px 0;
+            background: #f3f4f6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #374151;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            color: #6b7280;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .subject-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .subject-icon {
+            width: 60px;
+            height: 60px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .subject-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #374151;
+        }
+
+        .subject-card p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* Support & Growth Section */
+        .support {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .support-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .support-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .support-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #2563eb;
+        }
+
+        .support-item p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background: #f3f4f6;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        /* Footer */
+        .footer {
+            background: #374151;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #2563eb;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #d1d5db;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: #1e40af;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4b5563;
+            color: #d1d5db;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-content {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 120px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+
+            .subjects, .support, .testimonials {
+                padding: 60px 0;
+            }
+
+            .subject-card, .testimonial-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LearnSphere</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#subjects">Subjects</a></li>
+                <li><a href="#support">Support & Growth</a></li>
+                <li><a href="#" onclick="signUpAlert()">Sign Up</a></li>
+                <li><a href="#" onclick="signUpAlert()">Login</a></li>
+            </ul>
+            <div class="nav-toggle" onclick="toggleNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <h1>LearnSphere – Knowledge for Everyone</h1>
+            <p>Unlock your potential with comprehensive learning resources, expert guidance, and a supportive community. Start your educational journey today.</p>
+            <button class="cta-button" onclick="signUpAlert()">Sign Up</button>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section id="subjects" class="subjects">
+        <div class="container">
+            <h2 class="section-title">Explore Our Subjects</h2>
+            <p class="section-subtitle">Comprehensive learning resources across multiple disciplines to help you achieve your academic goals</p>
+            
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <div class="subject-icon">📚</div>
+                    <h3>English</h3>
+                    <p>Master language skills, literature analysis, and effective communication through comprehensive English studies.</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">⚛️</div>
+                    <h3>Physics</h3>
+                    <p>Explore the fundamental laws of nature, from mechanics to quantum physics, with practical applications.</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">🧪</div>
+                    <h3>Chemistry</h3>
+                    <p>Understand molecular interactions, chemical reactions, and the building blocks of matter.</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">📊</div>
+                    <h3>Maths</h3>
+                    <p>Build strong mathematical foundations from basic arithmetic to advanced calculus and statistics.</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">🧬</div>
+                    <h3>Biology</h3>
+                    <p>Discover life sciences, from cellular biology to ecology and human anatomy.</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">🏛️</div>
+                    <h3>Government</h3>
+                    <p>Learn about political systems, governance structures, and civic responsibilities.</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">💰</div>
+                    <h3>Economics</h3>
+                    <p>Understand market dynamics, financial principles, and economic theory applications.</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">📋</div>
+                    <h3>IRS</h3>
+                    <p>Navigate tax systems, regulations, and compliance requirements effectively.</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">🏪</div>
+                    <h3>Commerce</h3>
+                    <p>Master business fundamentals, trade practices, and commercial operations.</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">📈</div>
+                    <h3>Marketing</h3>
+                    <p>Learn strategic marketing, brand management, and customer engagement techniques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support & Growth Section -->
+    <section id="support" class="support">
+        <div class="container">
+            <h2 class="section-title">Support & Growth</h2>
+            <p class="section-subtitle">We believe in fostering a collaborative environment that promotes inter-opinionship, self-reliance, and continuous support</p>
+            
+            <div class="support-content">
+                <div class="support-item">
+                    <h3>Discussion & Collaboration</h3>
+                    <p>Engage in meaningful discussions with peers and instructors. Our platform encourages diverse perspectives and collaborative learning, where every voice matters and contributes to the collective knowledge base.</p>
+                </div>
+                
+                <div class="support-item">
+                    <h3>Self-Reliance Development</h3>
+                    <p>Build confidence and independence in your learning journey. We provide tools and resources that empower you to take ownership of your education while developing critical thinking and problem-solving skills.</p>
+                </div>
+                
+                <div class="support-item">
+                    <h3>Personal Growth</h3>
+                    <p>Beyond academic success, we focus on holistic development. Our community supports your personal growth, helping you develop leadership skills, emotional intelligence, and a growth mindset for lifelong learning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Students Say</h2>
+            <p class="section-subtitle">Real experiences from learners who have transformed their education through LearnSphere</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"LearnSphere completely transformed my approach to learning. The interactive discussions and supportive community helped me understand complex concepts in physics and chemistry that I struggled with for years."</p>
+                    <p class="testimonial-author">- Sarah Johnson, Physics Student</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The self-reliance focus at LearnSphere taught me how to learn independently while still having access to incredible support. My grades improved dramatically, and I feel more confident in my abilities."</p>
+                    <p class="testimonial-author">- Michael Chen, Economics Major</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"What sets LearnSphere apart is the emphasis on personal growth alongside academic achievement. I've not only excelled in my studies but also developed leadership skills that will serve me throughout my career."</p>
+                    <p class="testimonial-author">- Emily Rodriguez, Marketing Student</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>Email: info@learnsphere.edu</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                    <p>Address: 123 Education Street<br>Learning City, LC 12345</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#subjects">Subjects</a></p>
+                    <p><a href="#support">Support & Growth</a></p>
+                    <p><a href="#" onclick="signUpAlert()">Sign Up</a></p>
+                    <p><a href="#" onclick="signUpAlert()">Login</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>Stay connected for updates and learning tips</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">t</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 LearnSphere. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        function toggleNav() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Sign up alert placeholder
+        function signUpAlert() {
+            alert('Sign up functionality coming soon! Thank you for your interest in LearnSphere.');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                const navLinks = document.getElementById('navLinks');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'white';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animate subject cards on scroll
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.subject-card, .testimonial-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        }
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>
